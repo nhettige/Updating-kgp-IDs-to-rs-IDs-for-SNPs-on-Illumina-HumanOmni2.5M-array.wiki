@@ -67,6 +67,9 @@ Note: “output.txt” is the output in step 6.
 In linux,
 
 sort -k1 genomicCoordinates.txt > genomicCoordinates.sort.txt
+
 sort -k1 output2.txt > output.sort.txt
+
 join genomicCoordinates.sort.txt output.sort.txt | awk '{if($2==$5 && $3==$6) print $4,$7}' > updateIDs.txt
+
 Use “–update-map updateIDs.txt –update-name” command of PLINK to update SNP IDs.
